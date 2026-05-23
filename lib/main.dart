@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 
 void main() {
-  runApp(const MaterialApp(home: MyImageSlider())
+  runApp(const MaterialApp(
+    debugShowCheckedModeBanner: false,
+    home: MyImageSlider(),
+  ));
 }
 
 class MyImageSlider extends StatefulWidget {
@@ -14,29 +17,41 @@ class MyImageSlider extends StatefulWidget {
 
 class _MyImageSliderState extends State<MyImageSlider> {
   final List<String> imgList = [
-    'https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800',
-    'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800',
-    'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800',
-    'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800',
-    'https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=800',
-    'https://images.unsplash.com/photo-1472214103451-9374bd1c798e?w=800',
-    'https://images.unsplash.com/photo-1501854140801-50d01698950b?w=800',
-  ]
+    'images/b 2024.jpg',
+    'images/uicideboy.jpg',
+    'images/G59 B Wallpaper.jpg',
+    'images/lookin’ like a waffle feeling fuckin’ awful.jpg',
+    'images/SCRIM & RUBY.jpg',
+    'images/GHOSTEMANE.jpg',
+    'images/g59.jpg',
+    'https://i.pinimg.com/736x/ac/ae/1b/acae1b2f7d285e37b04bdb4bd175dd56.jpg',
+    'https://i.pinimg.com/736x/8e/81/b7/8e81b7073dc9e1770b1fa8033ae79b33.jpg',
+    'https://i.pinimg.com/736x/57/85/e7/5785e7a0c806eccace3e64bcc3b8254f.jpg',
+    'https://i.pinimg.com/736x/12/d8/bf/12d8bf8da04fd40cc6bd9029315abaac.jpg',
+    'https://i.pinimg.com/736x/f4/b4/30/f4b4309234a8f47fe1c1b197e4f33578.jpg',
+    'https://i.pinimg.com/736x/1b/35/a8/1b35a8682c87c77c6a652ffb9262ef9c.jpg',
+  ];
 
   int _currentIndex = 0;
 
   @override
   Widget build(BuildContext context) {
-    return Scafold(
-      appBar: AppBar(title: const Text("7 Image Slider")),
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.red[900],
+        title: const Text(
+          "13 Image Of ??????",
+          style: TextStyle(color: Colors.white),
+        ),
+      ),
+      backgroundColor: Colors.grey,
       body: Column(
         children: [
-           SizedBox(height: 50),
-
+          const SizedBox(height: 50),
           CarouselSlider(
             options: CarouselOptions(
               height: 250.0,
-              autoPlay: true, 
+              autoPlay: true,
               enlargeCenterPage: true,
               aspectRatio: 16 / 9,
               autoPlayCurve: Curves.fastOutSlowIn,
@@ -53,19 +68,12 @@ class _MyImageSliderState extends State<MyImageSlider> {
               margin: const EdgeInsets.all(5.0),
               child: ClipRRect(
                 borderRadius: const BorderRadius.all(Radius.circular(10.0)),
-                child: Image.network(
-                  item,
-                  fit: BoxFit.cover,
-                  width: 1000,
-                  loadingBuilder: (context, child, loadingProgress) {
-                    if (loadingProgress == null) return child;
-                    return const Center(child: CircularProgressIndicator());
-                  },
-                ),
+                child: item.startsWith('http')
+                    ? Image.network(item, fit: BoxFit.cover, width: 1000)
+                    : Image.asset(item, fit: BoxFit.cover, width: 1000),
               ),
             )).toList(),
           ),
-
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: imgList.asMap().entries.map((entry) {
@@ -75,9 +83,7 @@ class _MyImageSliderState extends State<MyImageSlider> {
                 margin: const EdgeInsets.symmetric(vertical: 30.0, horizontal: 4.0),
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: Colors.black.withOpacity(
-                      _currentIndex = entry.key ? 0.9 : 0.4
-                  ),
+                  color: Colors.black.withOpacity(_currentIndex == entry.key ? 0.9 : 0.4),
                 ),
               );
             }).toList(),
@@ -85,12 +91,5 @@ class _MyImageSliderState extends State<MyImageSlider> {
         ],
       ),
     );
-  }
-}
-
-class NewWidget extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Container(
   }
 }
